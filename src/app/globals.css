@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pink-50: #FFF0F3;
+  --color-pink-100: #FFE0E6;
+  --color-pink-200: #FFC2D1;
+  --color-pink-300: #FFA3B5;
+  --color-pink-400: #FF7E9D;
+  --color-pink-500: #F9627D;
+  --color-pink-600: #E84667;
+  --color-pink-700: #C73555;
+  --color-cream: #FFF8F0;
+  --color-blush: #FFF0F3;
+  --color-text-main: #4A3040;
+  --color-text-muted: #9D8189;
+
+  --font-sans: 'Quicksand', sans-serif;
+  --font-display: 'Playfair Display', serif;
+}
+
+/* Pink scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFF0F3;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #FFC2D1;
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FFA3B5;
+}
+
+/* Decorative background blobs */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  border-radius: 50%;
+  z-index: -1;
+  filter: blur(80px);
+  opacity: 0.4;
+}
+
+body::before {
+  width: 400px;
+  height: 400px;
+  background: #FFC2D1;
+  top: -100px;
+  right: -100px;
+}
+
+body::after {
+  width: 300px;
+  height: 300px;
+  background: #FFE0E6;
+  bottom: 10%;
+  left: -80px;
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.float-anim {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Fade in animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeUp 400ms ease-out forwards;
+  opacity: 0;
+}
+
+/* Modal animation - Mobile: slide up */
+.modal-slide {
+  transform: translateY(100%);
+  transition: transform 300ms ease-out;
+}
+
+.modal-slide.modal-active {
+  transform: translateY(0);
+}
+
+/* Modal animation - Desktop: scale + fade */
+@media (min-width: 640px) {
+  .modal-slide {
+    transform: scale(0.95) translateY(10px);
+    opacity: 0;
+    transition: transform 300ms ease-out, opacity 300ms ease-out;
+  }
+
+  .modal-slide.modal-active {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+/* Toast animation */
+.toast-enter {
+  animation: toastIn 300ms ease-out forwards;
+}
+
+.toast-leave {
+  animation: toastOut 300ms ease-in forwards;
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(-12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes toastOut {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-12px); }
+}
