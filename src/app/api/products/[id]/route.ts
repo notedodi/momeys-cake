@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { revalidatePath } from 'next/cache'
 import { prisma } from '@/lib/prisma'
 import { auth } from '@/lib/auth'
 
@@ -55,6 +56,8 @@ export async function PUT(
             },
         })
 
+        revalidatePath('/')
+        revalidatePath(`/product/${id}`)
         return NextResponse.json(product)
     } catch (error) {
         console.error('Error updating product:', error)
@@ -81,6 +84,8 @@ export async function DELETE(
             where: { id: parseInt(id) },
         })
 
+        revalidatePath('/')
+        revalidatePath(`/product/${id}`)
         return NextResponse.json({ message: 'Product deleted' })
     } catch (error) {
         console.error('Error deleting product:', error)
